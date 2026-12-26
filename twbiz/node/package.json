@@ -1,0 +1,41 @@
+{
+  "name": "twbiz",
+  "version": "0.1.0",
+  "description": "台灣商務表單小工具：統一編號驗證、民國日期轉換、國字大寫金額 (Taiwan tax ID, ROC dates, financial numerals)",
+  "keywords": [
+    "taiwan",
+    "roc-date",
+    "minguo",
+    "tax-id",
+    "chinese-numerals"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daibao87/_se8787.git",
+    "directory": "twbiz/node"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

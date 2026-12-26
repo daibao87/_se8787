@@ -1,0 +1,98 @@
+tax_id	22099131		true
+tax_id	04541302		true
+tax_id	10458575		true
+tax_id	10458574		true
+tax_id	10458576		false
+tax_id	22099136		true
+tax_id	22099132		false
+tax_id	22099134		false
+tax_id	00000000		false
+tax_id			false
+tax_id	2209913		false
+tax_id	220991310		false
+tax_id	2209913a		false
+tax_id	 22099131		false
+tax_id	２２０９９１３１		false
+format_date	2026-12-26	slash	115/12/26
+format_date	2026-12-26	compact	1151226
+format_date	2026-12-26	long	民國115年12月26日
+format_date	2010-01-05	slash	99/01/05
+format_date	2010-01-05	compact	0990105
+format_date	2010-01-05	long	民國99年1月5日
+format_date	1912-01-01	slash	1/01/01
+format_date	1912-01-01	compact	0010101
+format_date	1911-12-31	slash	error
+format_date	2910-12-31	slash	999/12/31
+format_date	2911-01-01	slash	error
+format_date	2024-02-29	long	民國113年2月29日
+format_date	2025-02-29	long	error
+parse_date	115/12/26		2026-12-26
+parse_date	115-12-26		2026-12-26
+parse_date	115.12.26		2026-12-26
+parse_date	1151226		2026-12-26
+parse_date	115年12月26日		2026-12-26
+parse_date	民國115年12月26日		2026-12-26
+parse_date	中華民國115年12月26日		2026-12-26
+parse_date	中華民國 115 年 12 月 26 日		2026-12-26
+parse_date	民國　115　年　12　月　26　日		2026-12-26
+parse_date	民國 115/12/26		2026-12-26
+parse_date	  99/1/5 		2010-01-05
+parse_date	0990105		2010-01-05
+parse_date	1/1/1		1912-01-01
+parse_date	999/12/31		2910-12-31
+parse_date	113/2/29		2024-02-29
+parse_date	115/2/29		error
+parse_date	189/2/29		error
+parse_date	89/2/29		2000-02-29
+parse_date	115/13/1		error
+parse_date	115/4/31		error
+parse_date	115/0/1		error
+parse_date	115/1/0		error
+parse_date	0/1/1		error
+parse_date	0000101		error
+parse_date	990105		error
+parse_date	2026/12/26		error
+parse_date	2026-12-26		error
+parse_date	20261226		error
+parse_date	115/12-26		error
+parse_date	115/12/26/1		error
+parse_date	115/12		error
+parse_date	115年12月		error
+parse_date	115年12月26日止		error
+parse_date	115 / 12 / 26		error
+parse_date	-115/12/26		error
+parse_date	１１５/12/26		error
+parse_date			error
+parse_date	民國		error
+numeral	0		零
+numeral	1		壹
+numeral	10		壹拾
+numeral	12		壹拾貳
+numeral	100		壹佰
+numeral	101		壹佰零壹
+numeral	110		壹佰壹拾
+numeral	1000		壹仟
+numeral	1001		壹仟零壹
+numeral	1010		壹仟零壹拾
+numeral	1018		壹仟零壹拾捌
+numeral	1100		壹仟壹佰
+numeral	10000		壹萬
+numeral	10001		壹萬零壹
+numeral	10100		壹萬零壹佰
+numeral	12345		壹萬貳仟參佰肆拾伍
+numeral	100000		壹拾萬
+numeral	100050		壹拾萬零伍拾
+numeral	107000		壹拾萬柒仟
+numeral	1000000		壹佰萬
+numeral	67890		陸萬柒仟捌佰玖拾
+numeral	100000000		壹億
+numeral	100000001		壹億零壹
+numeral	100005000		壹億零伍仟
+numeral	100010000		壹億零壹萬
+numeral	120030004		壹億貳仟零參萬零肆
+numeral	1000000000000		壹兆
+numeral	1000000000001		壹兆零壹
+numeral	1000000010000		壹兆零壹萬
+numeral	1234567890123456		壹仟貳佰參拾肆兆伍仟陸佰柒拾捌億玖仟零壹拾貳萬參仟肆佰伍拾陸
+numeral	9999999999999999		玖仟玖佰玖拾玖兆玖仟玖佰玖拾玖億玖仟玖佰玖拾玖萬玖仟玖佰玖拾玖
+numeral	10000000000000000		error
