@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>碎形碼頭：Docker 微服務展示</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>碎形碼頭</h1>
+    <p>一張圖拆成 64 塊，由多個 Docker 容器分工計算。每一塊的顏色代表是哪個容器算的。</p>
+  </header>
+
+  <main>
+    <section class="stage" aria-label="碎形圖">
+      <div class="frame">
+        <canvas id="image" width="768" height="768" role="img" aria-label="曼德博集合，點擊可以放大該處"></canvas>
+        <canvas id="labels" width="768" height="768" aria-hidden="true"></canvas>
+      </div>
+      <form id="controls">
+        <div class="places">
+          <button type="button" data-place="full">全景</button>
+          <button type="button" data-place="seahorse">海馬谷</button>
+          <button type="button" data-place="spiral">螺旋</button>
+          <button type="button" id="out">縮小</button>
+        </div>
+        <label>精細度
+          <select id="detail">
+            <option value="1000">1,000 次</option>
+            <option value="5000" selected>5,000 次</option>
+            <option value="20000">20,000 次</option>
+          </select>
+        </label>
+        <button type="button" id="again" class="main">重畫一次</button>
+        <label class="check"><input type="checkbox" id="show" checked>標示容器</label>
+      </form>
+      <p class="hint">點擊圖上任何位置可以放大 4 倍。</p>
+    </section>
+
+    <section class="yard">
+      <p id="status" role="status">連線中</p>
+      <h2>計算容器</h2>
+      <ul id="workers"></ul>
+      <h2>試試看</h2>
+      <dl>
+        <dt>加開到 4 個容器，再重畫一次</dt>
+        <dd><code>docker compose up -d --scale worker=4</code></dd>
+        <dt>畫到一半時砍掉一個容器</dt>
+        <dd><code>docker kill <span id="victim">容器ID</span></code></dd>
+        <dt>重建所有容器，圖還在嗎？</dt>
+        <dd><code>docker compose down<br>docker compose up -d</code></dd>
+      </dl>
+    </section>
+  </main>
+
+  <section class="wide">
+    <h2>系統架構</h2>
+    <div class="scroll">
+      <svg id="map" viewBox="0 0 960 300" role="img" aria-label="瀏覽器連到 nginx，nginx 轉給 api 與 stats，兩者與 worker 都連到 PostgreSQL">
+        <rect class="net" x="150" y="14" width="470" height="272"/><text class="net-name" x="162" y="36">edge 網路</text>
+        <rect class="net inner" x="385" y="28" width="560" height="244"/><text class="net-name" x="933" y="50" text-anchor="end">data 網路（不能連外網）</text>
+        <path d="M112 150H180M330 150H365M365 95V205M365 95H410M365 205H410M590 95H645M645 95V135M645 135H665M590 205H645M645 205V165M645 165H665M745 190V215"/>
+        <g transform="translate(20 125)"><rect width="92" height="50" class="plain"/><text x="46" y="31" text-anchor="middle">瀏覽器</text></g>
+        <g data-service="nginx" transform="translate(180 110)"><rect width="150" height="80"/><text x="14" y="28" class="name">nginx</text><text x="14" y="48">入口與網頁</text><text x="14" y="67" class="live">未連線</text></g>
+        <g data-service="api" transform="translate(410 60)"><rect width="180" height="80"/><text x="14" y="28" class="name">api</text><text x="14" y="48">Node.js 切割工作</text><text x="14" y="67" class="live">未連線</text></g>
+        <g data-service="stats" transform="translate(410 165)"><rect width="180" height="80"/><text x="14" y="28" class="name">stats</text><text x="14" y="48">Python 統計</text><text x="14" y="67" class="live">未連線</text></g>
+        <g data-service="db" transform="translate(665 110)"><rect width="160" height="80"/><text x="14" y="28" class="name">db</text><text x="14" y="48">PostgreSQL 佇列</text><text x="14" y="67" class="live">未連線</text></g>
+        <g data-service="worker" transform="translate(655 215)"><rect width="180" height="48"/><text x="14" y="21" class="name">worker</text><text x="14" y="39" class="live">未連線</text></g>
+      </svg>
+    </div>
+    <h2>最近的紀錄</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>編號</th><th>精細度</th><th>容器數</th><th>等待時間</th><th>計算時間總和</th><th>加速倍率</th><th>重做的圖塊</th></tr></thead>
+        <tbody id="history"><tr><td colspan="7">還沒有完成的圖。</td></tr></tbody>
+      </table>
+    </div>
+    <p class="hint">加速倍率是計算時間總和除以等待時間，約等於同時在工作的容器數。</p>
+  </section>
+</body>
+</html>

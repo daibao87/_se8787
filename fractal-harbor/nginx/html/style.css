@@ -1,0 +1,70 @@
+/* 碼頭：水泥地、鋼鐵與貨櫃漆 */
+:root {
+  --ground: #e4e6e3;
+  --ink: #1c2326;
+  --ink-2: #535e63;
+  --line: #b3bab8;
+  --steel: #2b3539;
+  --orange: #b8420f;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.6 "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif; }
+header, main, .wide { max-width: 78rem; margin: 0 auto; padding: 0 1.5rem; }
+header { padding-top: 1.5rem; padding-bottom: 1rem; }
+h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 .3rem; font-weight: 900; }
+header p { margin: 0; }
+h2 { font-size: 1.1rem; margin: 1.75rem 0 .6rem; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 2rem; align-items: start; }
+.frame { position: relative; aspect-ratio: 1; background: #0a0e18; border: 6px solid var(--steel); }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#image { cursor: zoom-in; }
+#labels { pointer-events: none; }
+form { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin-top: .9rem; }
+.places { display: flex; flex-wrap: wrap; gap: .4rem; }
+button, select { font: inherit; padding: .35rem .85rem; border: 1px solid var(--steel); border-radius: 2px; background: #fff; color: var(--ink); cursor: pointer; }
+button:hover { background: #d5dad8; }
+button.main { background: var(--steel); color: #fff; }
+button.main:hover { background: #000; }
+:focus-visible { outline: 3px solid #1e5aa8; outline-offset: 2px; }
+label { display: flex; align-items: center; gap: .4rem; }
+input { width: 1.1rem; height: 1.1rem; accent-color: var(--steel); }
+.hint { color: var(--ink-2); font-size: .92rem; margin: .6rem 0; }
+
+#status { font-size: 1.2rem; font-weight: 700; line-height: 1.45; margin: 0; padding-bottom: .9rem; border-bottom: 3px solid var(--steel); min-height: 4.3rem; }
+#status.failed { color: var(--orange); }
+.yard h2:first-of-type { margin-top: 1rem; }
+#workers { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+/* 貨櫃側面的浪板 */
+#workers li { padding: .55rem .9rem .6rem; line-height: 1.4; background-image: repeating-linear-gradient(90deg, #0000 0 11px, #00000024 11px 14px); border: 2px solid #0003; }
+#workers b { display: block; font: 700 1.1rem ui-monospace, Consolas, monospace; letter-spacing: .04em; }
+#workers span { font-size: .92rem; margin-right: 1rem; }
+#workers .gone { background: none; border: 2px dashed var(--line); color: var(--ink-2); }
+dl { margin: 0; }
+dt { font-size: .95rem; }
+dd { margin: .15rem 0 .8rem; }
+code { display: block; font: .88rem/1.5 ui-monospace, Consolas, monospace; background: var(--steel); color: #f1f3f2; padding: .45rem .7rem; overflow-wrap: anywhere; }
+
+.wide { padding-bottom: 3rem; }
+.scroll { overflow-x: auto; }
+svg { display: block; width: 100%; min-width: 44rem; max-width: 60rem; }
+svg rect { fill: #fff; stroke: var(--steel); stroke-width: 2; }
+svg .net { fill: #1e5aa814; stroke: #1e5aa8; stroke-width: 1; stroke-dasharray: 5 4; }
+svg .net.inner { fill: #d9541e12; stroke: #d9541e; }
+svg path { fill: none; stroke: var(--steel); stroke-width: 2; }
+svg text { font-size: 14px; fill: var(--ink); }
+svg .net-name { font-size: 13px; fill: var(--ink-2); }
+svg .name { font-weight: 700; font-size: 17px; }
+svg .live { fill: var(--orange); }
+svg .ok .live { fill: #22663d; }
+table { border-collapse: collapse; background: #fff; width: 100%; min-width: 40rem; }
+th, td { padding: .45rem .8rem; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th { font-size: .88rem; border-bottom: 2px solid var(--steel); }
+td[colspan] { text-align: left; }
+
+@media (max-width: 60rem) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  header, main, .wide { padding-left: 1rem; padding-right: 1rem; }
+  h1 { font-size: 1.8rem; }
+  #status { min-height: 0; }
+}
