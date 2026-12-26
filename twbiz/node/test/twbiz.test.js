@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import * as twbiz from "twbiz";
+import * as twbiz from "@dai8787/twbiz";
 
 const rows = readFileSync(new URL("./vectors.tsv", import.meta.url), "utf8").trimEnd().split("\n");
 

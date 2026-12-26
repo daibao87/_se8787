@@ -1,5 +1,5 @@
 {
-  "name": "twbiz",
+  "name": "@dai8787/twbiz",
   "version": "0.1.0",
   "description": "台灣商務表單小工具：統一編號驗證、民國日期轉換、國字大寫金額 (Taiwan tax ID, ROC dates, financial numerals)",
   "keywords": [

@@ -5,7 +5,7 @@
 *Taiwan business-form helpers: tax ID validation, ROC (Minguo) dates and financial Chinese numerals. No dependencies.*
 
 ```
-npm install twbiz
+npm install @dai8787/twbiz
 ```
 
 ```js
@@ -15,7 +15,7 @@ import {
   isValidTaxId,
   parseRocDate,
   toFinancialNumeral,
-} from "twbiz";
+} from "@dai8787/twbiz";
 
 isValidTaxId("22099131");                // true
 
