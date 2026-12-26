@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ '編輯開課' if section else '新增開課' }}{% endblock %}
+{% block content %}
+{% if request.method == 'POST' %}{% set v = request.form %}{% elif section %}{% set v = {'course': section.course_id, 'semester': section.semester_id, 'teacher': section.teacher_id, 'room': section.room, 'capacity': section.capacity, 'times': section.times|times, 'syllabus': section.syllabus} %}{% else %}{% set v = {} %}{% endif %}
+<h1>{{ '編輯開課' if section else '新增開課' }}</h1>
+<form method="post" class="stack narrow">{{ m.csrf() }}
+  <label>課程<select name="course" required><option value="">請選擇</option>{% for c in courses %}<option value="{{ c.id }}"{% if v.get('course')|string == c.id|string %} selected{% endif %}>{{ c.code }} {{ c.name }}</option>{% endfor %}</select></label>
+  <label>學期<select name="semester">{% for s in semesters %}<option value="{{ s.id }}"{% if v.get('semester')|string == s.id|string %} selected{% endif %}>{{ m.term(s) }}</option>{% endfor %}</select></label>
+  <label>授課教師<select name="teacher" required><option value="">請選擇</option>{% for t in teachers %}<option value="{{ t.id }}"{% if v.get('teacher')|string == t.id|string %} selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></label>
+  <label>上課時間<input name="times" value="{{ v.get('times', '') }}" placeholder="一234,三5" required><small>星期加節次，例如「一234,三5」。晚上第 10 到 12 節寫成 A、B、C。</small></label>
+  <label>教室<input name="room" value="{{ v.get('room', '') }}" maxlength="20" required></label>
+  <label>人數上限<input name="capacity" inputmode="numeric" value="{{ v.get('capacity', 50) }}" required></label>
+  <label>課程大綱<textarea name="syllabus" rows="5" maxlength="5000">{{ v.get('syllabus', '') }}</textarea></label>
+  <button class="main">儲存開課</button></form>
+{% endblock %}

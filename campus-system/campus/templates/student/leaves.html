@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}請假{% endblock %}
+{% block content %}
+<h1>請假</h1>
+<form method="post" class="stack leave-form">
+  {{ m.csrf() }}
+  <label>假別<select name="kind" required><option value="">請選擇</option>{% for k in kinds %}<option{% if request.form.get('kind') == k %} selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>
+  <label>開始日期<input type="date" name="start" value="{{ request.form.get('start', '') }}" required></label>
+  <label>結束日期<input type="date" name="end" value="{{ request.form.get('end', '') }}" required></label>
+  <label class="full">事由<textarea name="reason" rows="3" maxlength="500" required>{{ request.form.get('reason', '') }}</textarea></label>
+  <button class="main">送出假單</button>
+</form>
+<h2>申請紀錄</h2>
+<table class="list">
+  <thead><tr><th>日期</th><th>假別</th><th>事由</th><th class="num">影響節數</th><th>狀態</th><th></th></tr></thead>
+  <tbody>{% for l in leaves %}<tr>
+    <td data-label="日期">{{ l.start_date }}{% if l.end_date != l.start_date %}<br>到 {{ l.end_date }}{% endif %}</td>
+    <td data-label="假別">{{ l.kind }}</td><td data-label="事由">{{ l.reason }}</td><td data-label="影響節數" class="num">{{ l.periods }}</td>
+    <td data-label="狀態">{{ m.leave_status(l.status) }}{% if l.review_note %}<small>{{ l.reviewer }}：{{ l.review_note }}</small>{% endif %}</td>
+    <td class="act">{% if l.status == '待審核' %}<form method="post" action="{{ url_for('student.withdraw', leave_id=l.id) }}" data-confirm="確定要撤回這張假單嗎？">{{ m.csrf() }}<button>撤回</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6" class="empty">還沒有請假紀錄。</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

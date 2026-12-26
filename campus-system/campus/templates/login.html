@@ -1,0 +1,40 @@
+{% import '_macros.html' as m %}
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登入｜{{ SCHOOL }}校務系統</title>
+  <link rel="icon" href="{{ url_for('static', filename='mark.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body class="gate">
+<main>
+  <img class="ridge" src="{{ url_for('static', filename='ridge.svg') }}" alt="">
+  <div class="door">
+    <h1>{{ SCHOOL }}<small>校務系統</small></h1>
+    {% for kind, message in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ kind }}" role="alert">{{ message }}</p>
+    {% endfor %}
+    <form method="post" class="stack">
+      {{ m.csrf() }}
+      <label>帳號<input name="account" value="{{ account }}" autocomplete="username" autocapitalize="none" required autofocus></label>
+      <label>密碼<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="main">登入</button>
+    </form>
+    {% if demo %}
+    <div class="demo">
+      <p>示範帳號，密碼都是 <code>{{ demo_password }}</code></p>
+      <ul>
+        {% for item in demo %}
+        <li><button type="button" data-account="{{ item.account }}" data-password="{{ demo_password }}">{{ {'student': '學生', 'teacher': '教師', 'admin': '管理員'}[item.role] }} <code>{{ item.account }}</code></button></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+  <p class="notice">示範專案，與任何學校無關。請勿輸入你在其他網站使用的密碼。</p>
+</main>
+</body>
+</html>

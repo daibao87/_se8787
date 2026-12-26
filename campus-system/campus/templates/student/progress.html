@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}畢業學分{% endblock %}
+{% block content %}
+<h1>畢業學分</h1>
+<p class="lead">已取得 {{ progress.earned }} 學分，{% if progress.missing %}距離畢業還差 {{ progress.missing }} 學分。{% else %}已達到畢業學分。{% endif %}</p>
+{% for group in progress.groups %}
+<section class="term">
+  <h2>{{ group.name }}</h2>
+  <progress max="{{ group.need }}" value="{{ [group.earned, group.need]|min }}">{{ group.earned }}</progress>
+  <p>{{ group.earned }} / {{ group.need }} 學分{% if group.pending %}，本學期修習中 {{ group.pending }} 學分{% endif %}</p>
+  <details><summary>查看課程</summary><ul class="chips">
+    {% for c in group.courses %}<li>{{ c.name }}</li>{% endfor %}{% for c in group.doing %}<li class="doing">{{ c.name }}（修習中）</li>{% endfor %}
+  </ul></details>
+</section>
+{% endfor %}
+{% if progress.missing_courses %}
+<h2>還沒修過或未及格的系必修</h2>
+<ul class="chips">{% for c in progress.missing_courses %}<li>{{ c.name }}（{{ c.credits }} 學分）</li>{% endfor %}</ul>
+{% endif %}
+<p class="quiet">外系課程計入選修。同一門課及格多次只計算一次學分。</p>
+{% endblock %}

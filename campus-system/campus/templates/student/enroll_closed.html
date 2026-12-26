@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}選課{% endblock %}
+{% block content %}
+<h1>選課</h1>
+<p>目前不是選課期間。</p>
+{% if upcoming %}<p>{{ m.term(upcoming) }} 學期選課將於 {{ upcoming.enroll_open }} 開放。</p>{% endif %}
+<p><a href="{{ url_for('student.timetable') }}">查看課表</a></p>
+{% endblock %}

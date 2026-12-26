@@ -1,0 +1,46 @@
+{% import '_macros.html' as m %}
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}首頁{% endblock %}｜{{ SCHOOL }}校務系統</title>
+  <link rel="icon" href="{{ url_for('static', filename='mark.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top">
+  <a class="brand" href="{{ url_for('main.home') }}">
+    <img src="{{ url_for('static', filename='mark.svg') }}" alt="" width="52" height="28">
+    <span>{{ SCHOOL }}</span><small>校務系統</small>
+  </a>
+  <div class="who">
+    <a href="{{ url_for('main.profile') }}">{{ g.user.name }}</a>
+    <form method="post" action="{{ url_for('auth.logout') }}">{{ m.csrf() }}<button class="plain">登出</button></form>
+  </div>
+</header>
+{% set menu = {
+  'student': [('main.home', '首頁'), ('student.enroll', '選課'), ('student.plan', '排課助手'), ('student.timetable', '課表'),
+              ('student.grade_report', '成績'), ('student.progress', '畢業學分'), ('student.leave_list', '請假'), ('main.announcements', '公告')],
+  'teacher': [('main.home', '首頁'), ('teacher.sections', '授課班級'), ('teacher.leave_list', '假單審核'), ('main.announcements', '公告')],
+  'admin': [('main.home', '首頁'), ('main.announcements', '公告'), ('admin.users', '使用者'), ('admin.sections', '開課管理'),
+            ('admin.semesters', '學期設定'), ('admin.audit', '操作紀錄')],
+}[g.user.role] %}
+<div class="shell">
+  <nav aria-label="主選單">
+    {% for endpoint, label in menu %}
+    <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <main id="main">
+    {% for kind, message in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ kind }}" role="{{ 'alert' if kind == 'error' else 'status' }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<footer>示範專案，資料皆為虛構，與任何學校無關。</footer>
+</body>
+</html>

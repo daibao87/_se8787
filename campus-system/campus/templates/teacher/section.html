@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ section.name }}{% endblock %}
+{% block content %}
+<div class="head"><h1>{{ section.name }}</h1><a class="button" href="{{ url_for('teacher.roster_csv', section_id=section.id) }}">下載名單 CSV</a></div>
+<p class="quiet">{{ m.term(section) }} 學期，{{ section.code }}，{{ section.times|times }}，{{ section.room }}，{{ section.enrolled }} 人選課</p>
+<h2>名單與成績</h2>
+{% if section.grades_submitted_at %}<p>成績已於 {{ section.grades_submitted_at }} 送出。如需更正，請洽教務處退回。</p>
+{% elif not started %}<p>這個學期還沒開始，目前只能查看名單。</p>{% endif %}
+{% set editable = started and not section.grades_submitted_at and roster %}
+{% if editable %}<form method="post">{{ m.csrf() }}{% endif %}
+<table class="list roster">
+  <thead><tr><th>學號</th><th>姓名</th><th>系所</th><th class="num">成績</th></tr></thead>
+  <tbody>{% for r in roster %}<tr>
+    <td data-label="學號">{{ r.account }}</td><td data-label="姓名">{{ r.name }}</td><td data-label="系所">{{ r.department }}</td>
+    <td data-label="成績" class="num">{% if editable %}<input class="score" name="score-{{ r.id }}" value="{{ r.shown if r.shown is not none else '' }}" inputmode="numeric" maxlength="3" aria-label="{{ r.name }}的成績">{% else %}{{ r.score if r.score is not none else '' }}{% endif %}</td></tr>
+  {% else %}<tr><td colspan="4" class="empty">還沒有學生選課。</td></tr>{% endfor %}</tbody>
+</table>
+{% if editable %}
+<div class="actions"><button name="action" value="save">暫存</button>
+  <button class="main" name="action" value="submit" data-confirm="送出後學生就能看到成績，而且你無法自行修改。確定要送出嗎？">送出成績</button></div>
+</form>
+{% endif %}
+<h2>課程大綱</h2>
+<form method="post" class="stack" action="{{ url_for('teacher.syllabus', section_id=section.id) }}">{{ m.csrf() }}
+  <label>內容<textarea name="syllabus" rows="6" maxlength="5000">{{ section.syllabus }}</textarea></label>
+  <button>儲存大綱</button></form>
+{% endblock %}

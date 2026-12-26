@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ section.name }}{% endblock %}
+{% block content %}
+<h1>{{ section.name }}</h1>
+{% if section.cancelled %}<p class="flash error">這門課已停開。</p>{% endif %}
+<dl class="facts">
+  <div><dt>學期</dt><dd>{{ m.term(section) }}</dd></div>
+  <div><dt>課號</dt><dd>{{ section.code }}</dd></div>
+  <div><dt>學分</dt><dd>{{ section.credits }}（{{ section.category }}）</dd></div>
+  <div><dt>開課單位</dt><dd>{{ section.department }}</dd></div>
+  <div><dt>教師</dt><dd>{{ section.teacher }}</dd></div>
+  <div><dt>時間</dt><dd>{{ section.times|times }}</dd></div>
+  <div><dt>教室</dt><dd>{{ section.room }}</dd></div>
+  <div><dt>人數</dt><dd>{{ section.enrolled }} / {{ section.capacity }}</dd></div>
+  {% if section.prerequisite %}<div><dt>先修</dt><dd>{{ section.prerequisite }}</dd></div>{% endif %}
+</dl>
+<h2>課程大綱</h2>
+<div class="prose">{{ section.syllabus or '老師尚未提供課程大綱。' }}</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}個人資料{% endblock %}
+{% block content %}
+<h1>個人資料</h1>
+<dl class="facts">
+  <div><dt>姓名</dt><dd>{{ person.name }}</dd></div>
+  <div><dt>{{ '學號' if person.role == 'student' else '帳號' }}</dt><dd>{{ person.account }}</dd></div>
+  {% if person.department %}<div><dt>單位</dt><dd>{{ person.department }}</dd></div>{% endif %}
+  {% if person.role == 'student' %}
+  <div><dt>入學</dt><dd>{{ person.admission_year }} 學年度</dd></div>
+  <div><dt>導師</dt><dd>{{ person.advisor }}</dd></div>
+  {% endif %}
+</dl>
+<h2>聯絡資料</h2>
+<form method="post" class="stack narrow">
+  {{ m.csrf() }}
+  <label>電子郵件<input name="email" type="email" value="{{ request.form.get('email', person.email) }}"></label>
+  <label>電話<input name="phone" type="tel" value="{{ request.form.get('phone', person.phone) }}"></label>
+  <button class="main">儲存聯絡資料</button>
+</form>
+<p><a href="{{ url_for('auth.password') }}">修改密碼</a></p>
+{% endblock %}

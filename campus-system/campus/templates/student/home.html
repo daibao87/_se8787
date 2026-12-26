@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ m.term(semester) }} 學期課表</h1>
+{% if enrolling %}
+<p class="banner"><span>{{ m.term(enrolling) }} 學期選課進行中，{{ enrolling.enroll_close }} 截止。</span>
+  <a class="button" href="{{ url_for('student.enroll') }}">前往選課</a></p>
+{% endif %}
+<div class="split">
+  <section aria-label="本週課表">{{ m.timetable(grid, weekday) }}</section>
+  <aside>
+    <h2>今天，星期{{ WEEKDAYS[weekday] }}</h2>
+    {{ m.today_list(today, clock) }}
+    {% if pending_leaves %}<p><a href="{{ url_for('student.leave_list') }}">{{ pending_leaves }} 張假單等待審核</a></p>{% endif %}
+  </aside>
+</div>
+<h2>公告</h2>
+{{ m.news(announcements) }}
+{% endblock %}

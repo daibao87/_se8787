@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<article class="reading">
+  <h1>{{ item.title }}</h1>
+  <p class="quiet">{{ item.category }}公告，{{ item.author }}於 {{ item.published_at }} 發布</p>
+  <div class="prose">{{ item.body }}</div>
+</article>
+{% if g.user.role == 'admin' %}
+<div class="actions">
+  <a class="button" href="{{ url_for('admin.announcement_form', item_id=item.id) }}">編輯</a>
+  <form method="post" action="{{ url_for('admin.announcement_delete', item_id=item.id) }}" data-confirm="確定要刪除「{{ item.title }}」嗎？刪除後無法復原。">{{ m.csrf() }}<button class="danger">刪除</button></form>
+</div>
+{% endif %}
+{% endblock %}

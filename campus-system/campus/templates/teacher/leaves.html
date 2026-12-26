@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}假單審核{% endblock %}
+{% block content %}
+<h1>假單審核</h1>
+<p class="quiet">列出你擔任導師的學生。</p>
+<table class="list">
+  <thead><tr><th>學生</th><th>日期</th><th>假別與事由</th><th class="num">影響節數</th><th>審核</th></tr></thead>
+  <tbody>{% for l in leaves %}<tr>
+    <td data-label="學生">{{ l.name }}<small>{{ l.account }}</small></td>
+    <td data-label="日期">{{ l.start_date }}{% if l.end_date != l.start_date %}<br>到 {{ l.end_date }}{% endif %}</td>
+    <td data-label="事由">{{ l.kind }}<small>{{ l.reason }}</small></td><td data-label="影響節數" class="num">{{ l.periods }}</td>
+    <td class="act">{% if l.status == '待審核' %}<form method="post" class="review" action="{{ url_for('teacher.review', leave_id=l.id) }}">{{ m.csrf() }}
+      <input name="note" maxlength="200" placeholder="意見，不核准時必填" aria-label="給{{ l.name }}的審核意見"><button class="main" name="action" value="approve">核准</button><button class="danger" name="action" value="reject">不核准</button></form>
+      {% else %}{{ m.leave_status(l.status) }}{% if l.review_note %}<small>{{ l.review_note }}</small>{% endif %}{% endif %}</td></tr>
+  {% else %}<tr><td colspan="5" class="empty">目前沒有假單。</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

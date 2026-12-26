@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}選課{% endblock %}
+{% block content %}
+<h1>{{ m.term(semester) }} 學期選課</h1>
+<p class="quiet">{{ semester.enroll_close }} 截止。想讓系統幫你找不衝堂的組合，可以用<a href="{{ url_for('student.plan') }}">排課助手</a>。</p>
+<div class="split wide-left">
+<section>
+  <form class="filters" method="get">
+    <label>課名、課號或教師<input name="q" type="search" value="{{ request.args.get('q', '') }}"></label>
+    <label>開課單位<select name="department"><option value="">全部</option>
+      {% for d in departments %}<option value="{{ d.id }}"{% if request.args.get('department') == d.id|string %} selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label>
+    <label>星期<select name="day"><option value="">全部</option>
+      {% for n, name in WEEKDAYS.items() %}<option value="{{ n }}"{% if request.args.get('day') == n|string %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+    <label class="check"><input type="checkbox" name="available" value="1"{% if request.args.get('available') %} checked{% endif %}>只看可加選的</label>
+    <button>查詢</button>
+  </form>
+  <table class="list">
+    <thead><tr><th>課程</th><th>教師</th><th>時間與教室</th><th class="num">學分</th><th class="num">人數</th><th>選課</th></tr></thead>
+    <tbody>
+    {% for s in sections %}
+    <tr{% if s.blocker == '已選' %} class="chosen"{% endif %}>
+      <td data-label="課程"><a href="{{ url_for('main.course', section_id=s.id) }}">{{ s.name }}</a><small>{{ s.code }} {{ s.category }}</small></td>
+      <td data-label="教師">{{ s.teacher }}</td>
+      <td data-label="時間">{{ s.times|times }}<small>{{ s.room }}</small></td>
+      <td data-label="學分" class="num">{{ s.credits }}</td>
+      <td data-label="人數" class="num">{{ s.enrolled }}/{{ s.capacity }}</td>
+      <td class="act">
+        {% if s.blocker == '已選' %}
+        <form method="post" action="{{ url_for('student.drop', section_id=s.id, **request.args) }}" data-confirm="確定要退選「{{ s.name }}」嗎？">{{ m.csrf() }}<button class="danger">退選</button></form>
+        {% elif s.blocker %}<span class="why">{{ s.blocker }}</span>
+        {% else %}
+        <form method="post" action="{{ url_for('student.add', section_id=s.id, **request.args) }}">{{ m.csrf() }}<button class="main">加選</button></form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="empty">沒有符合條件的課。試試減少篩選條件。</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+<aside>
+  <h2>已選 {{ state.credits }} 學分</h2>
+  <meter min="0" max="{{ semester.max_credits }}" low="{{ semester.min_credits }}" optimum="{{ semester.max_credits }}" value="{{ state.credits }}">{{ state.credits }}</meter>
+  <p class="quiet">{% if state.credits < semester.min_credits %}還差 {{ semester.min_credits - state.credits }} 學分才達到下限 {{ semester.min_credits }}，{% endif %}上限 {{ semester.max_credits }} 學分。</p>
+  {{ m.timetable(grid, small=True) }}
+</aside>
+</div>
+{% endblock %}

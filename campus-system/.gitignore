@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+# 資料庫與金鑰，不可上傳
+instance/
+*.db

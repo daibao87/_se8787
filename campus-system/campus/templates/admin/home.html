@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ m.term(semester) }} 學期</h1>
+{% if enrolling %}<p class="banner"><span>{{ m.term(enrolling) }} 學期選課進行中，{{ enrolling.enroll_close }} 截止。</span><a class="button" href="{{ url_for('admin.semesters') }}">調整期間</a></p>
+{% elif upcoming %}<p class="banner"><span>{{ m.term(upcoming) }} 學期選課將於 {{ upcoming.enroll_open }} 開放。</span><a class="button" href="{{ url_for('admin.semesters') }}">調整期間</a></p>{% endif %}
+<dl class="facts">
+  <div><dt>學生</dt><dd>{{ counts.students }}</dd></div><div><dt>教師</dt><dd>{{ counts.teachers }}</dd></div>
+  <div><dt>本學期開課</dt><dd>{{ counts.sections }}</dd></div><div><dt>尚未送出成績</dt><dd>{{ counts.ungraded }}</dd></div>
+</dl>
+<h2>最近的操作</h2>
+<table class="list"><thead><tr><th>時間</th><th>使用者</th><th>操作</th></tr></thead><tbody>
+{% for r in log %}<tr><td data-label="時間">{{ r.at }}</td><td data-label="使用者">{{ r.name }}</td><td data-label="操作">{{ r.action }}：{{ r.detail }}</td></tr>{% else %}<tr><td colspan="3" class="empty">還沒有操作紀錄。</td></tr>{% endfor %}</tbody></table>
+<h2>公告</h2>
+{{ m.news(announcements) }}
+{% endblock %}

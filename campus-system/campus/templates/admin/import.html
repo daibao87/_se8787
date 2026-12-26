@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}匯入課程{% endblock %}
+{% block content %}
+<h1>匯入課程 CSV</h1>
+<p>把學校公開的課表整理成 CSV 後匯入，排課助手就能用真實課程排課。第一列必須是下列欄位名稱：</p>
+<ul class="chips">{% for c in columns %}<li>{{ c }}</li>{% endfor %}</ul>
+<p>時間寫成「一234,三5」，類別填必修、選修或通識。重複匯入同一份檔案不會產生重複的課。只要有一列錯誤，整批都不會匯入。</p>
+<p><a href="{{ url_for('static', filename='sample.csv') }}" download>下載範例檔</a></p>
+<form method="post" enctype="multipart/form-data" class="stack narrow">{{ m.csrf() }}
+  <label>匯入到哪個學期<select name="semester">{% for s in semesters %}<option value="{{ s.id }}">{{ m.term(s) }}</option>{% endfor %}</select></label>
+  <label>CSV 檔案<input type="file" name="file" accept=".csv,text/csv" required></label>
+  <button class="main">匯入課程</button></form>
+{% endblock %}

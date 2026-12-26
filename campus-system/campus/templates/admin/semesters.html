@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}學期設定{% endblock %}
+{% block content %}
+<div class="head"><h1>學期設定</h1><form method="post" action="{{ url_for('admin.semester_new') }}">{{ m.csrf() }}<button>新增下一學期</button></form></div>
+{% for s in semesters %}
+<section class="term"><h2>{{ m.term(s) }} 學期{% if s.is_current %} <span class="status good">本學期</span>{% endif %}{% if s.enroll_open and s.enroll_open <= moment < s.enroll_close %} <span class="status wait">選課中</span>{% endif %}</h2>
+<form method="post" class="filters">{{ m.csrf() }}<input type="hidden" name="id" value="{{ s.id }}">
+  <label>開學日<input type="date" name="starts_on" value="{{ s.starts_on or '' }}" required></label>
+  <label>學期最後一天<input type="date" name="ends_on" value="{{ s.ends_on or '' }}" required></label>
+  <label>選課開始<input type="datetime-local" name="enroll_open" value="{{ (s.enroll_open or '')|replace(' ', 'T') }}" required></label>
+  <label>選課截止<input type="datetime-local" name="enroll_close" value="{{ (s.enroll_close or '')|replace(' ', 'T') }}" required></label>
+  <label>學分下限<input class="score" name="min_credits" inputmode="numeric" value="{{ s.min_credits }}" required></label>
+  <label>學分上限<input class="score" name="max_credits" inputmode="numeric" value="{{ s.max_credits }}" required></label>
+  <button class="main">儲存</button></form>
+{% if not s.is_current %}<form method="post" action="{{ url_for('admin.semester_current', semester_id=s.id) }}" data-confirm="確定要把本學期切換為 {{ m.term(s) }} 嗎？全校的課表與首頁會跟著改變。">{{ m.csrf() }}<button class="plain-link">設為本學期</button></form>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}

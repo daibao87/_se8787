@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}授課班級{% endblock %}
+{% block content %}
+<h1>授課班級</h1>
+{% for (year, term), rows in terms.items() %}
+<section class="term"><h2>{{ year }}-{{ term }} 學期</h2>
+<table class="list">
+  <thead><tr><th>課程</th><th>時間</th><th>教室</th><th class="num">人數</th><th>成績</th></tr></thead>
+  <tbody>{% for s in rows %}<tr>
+    <td data-label="課程"><a href="{{ url_for('teacher.section', section_id=s.id) }}">{{ s.name }}</a><small>{{ s.code }}</small></td>
+    <td data-label="時間">{{ s.times|times }}</td><td data-label="教室">{{ s.room }}</td><td data-label="人數" class="num">{{ s.enrolled }}/{{ s.capacity }}</td>
+    <td data-label="成績">{% if s.grades_submitted_at %}<span class="status good">已送出</span>{% else %}<span class="status mute">未送出</span>{% endif %}</td></tr>{% endfor %}</tbody>
+</table></section>
+{% else %}<p class="empty">目前沒有授課班級。</p>{% endfor %}
+{% endblock %}

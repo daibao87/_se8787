@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ m.term(semester) }} 學期授課</h1>
+{% if pending_leaves %}<p class="banner"><span>{{ pending_leaves }} 張假單等待你審核。</span><a class="button" href="{{ url_for('teacher.leave_list') }}">前往審核</a></p>{% endif %}
+<div class="split">
+  <section aria-label="授課時間表">{{ m.timetable(grid, weekday) }}</section>
+  <aside>
+    <h2>今天，星期{{ WEEKDAYS[weekday] }}</h2>
+    {{ m.today_list(today, clock) }}
+    <h2>尚未送出成績</h2>
+    <ul class="plain-list">{% for s in ungraded %}<li><a href="{{ url_for('teacher.section', section_id=s.id) }}">{{ s.name }}</a>（{{ s.enrolled }} 人）</li>{% else %}<li class="empty">全部都已送出。</li>{% endfor %}</ul>
+  </aside>
+</div>
+<h2>公告</h2>
+{{ m.news(announcements) }}
+{% endblock %}

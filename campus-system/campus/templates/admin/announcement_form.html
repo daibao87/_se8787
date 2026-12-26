@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ '編輯公告' if item else '發布公告' }}{% endblock %}
+{% block content %}
+{% set v = request.form if request.method == 'POST' else (item or {}) %}
+<h1>{{ '編輯公告' if item else '發布公告' }}</h1>
+<form method="post" class="stack">{{ m.csrf() }}
+  <label>標題<input name="title" value="{{ v['title'] or '' }}" maxlength="100" required></label>
+  <label>分類<select name="category">{% for c in categories %}<option{% if v['category'] == c %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+  <label>內容<textarea name="body" rows="10" maxlength="5000" required>{{ v['body'] or '' }}</textarea></label>
+  <label class="check"><input type="checkbox" name="pinned" value="1"{% if v['pinned'] %} checked{% endif %}>置頂</label>
+  <button class="main">{{ '儲存公告' if item else '發布公告' }}</button></form>
+{% endblock %}

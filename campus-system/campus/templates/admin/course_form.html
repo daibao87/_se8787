@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}新增課程{% endblock %}
+{% block content %}
+{% set f = request.form %}
+<h1>新增課程</h1>
+<form method="post" class="stack narrow">{{ m.csrf() }}
+  <label>課號<input name="code" value="{{ f.get('code', '') }}" required></label>
+  <label>課程名稱<input name="name" value="{{ f.get('name', '') }}" maxlength="60" required></label>
+  <label>學分<input name="credits" inputmode="numeric" value="{{ f.get('credits', 3) }}" required></label>
+  <label>類別<select name="category">{% for c in ['必修', '選修', '通識'] %}<option{% if f.get('category') == c %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+  <label>開課單位<select name="department">{% for d in departments %}<option value="{{ d.id }}"{% if f.get('department') == d.id|string %} selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label>
+  <label>先修課程<select name="prerequisite"><option value="">無</option>{% for c in courses %}<option value="{{ c.id }}"{% if f.get('prerequisite') == c.id|string %} selected{% endif %}>{{ c.code }} {{ c.name }}</option>{% endfor %}</select></label>
+  <button class="main">新增課程</button></form>
+{% endblock %}

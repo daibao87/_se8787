@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}新增使用者{% endblock %}
+{% block content %}
+{% set f = request.form %}
+<h1>新增使用者</h1>
+<p>系統會產生一組初始密碼，對方第一次登入時必須更換。</p>
+<form method="post" class="stack narrow">{{ m.csrf() }}
+  <label>身分<select name="role">{% for k, n in [('student', '學生'), ('teacher', '教師'), ('admin', '管理員')] %}<option value="{{ k }}"{% if f.get('role') == k %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+  <label>帳號或學號<input name="account" value="{{ f.get('account', '') }}" pattern="[A-Za-z0-9]{3,20}" required></label>
+  <label>姓名<input name="name" value="{{ f.get('name', '') }}" maxlength="50" required></label>
+  <label>系所（管理員免填）<select name="department"><option value=""></option>{% for d in departments %}<option value="{{ d.id }}"{% if f.get('department') == d.id|string %} selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label>
+  <label>入學學年度（學生）<input name="admission_year" inputmode="numeric" value="{{ f.get('admission_year', '') }}"></label>
+  <label>導師（學生）<select name="advisor"><option value=""></option>{% for t in teachers %}<option value="{{ t.id }}"{% if f.get('advisor') == t.id|string %} selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></label>
+  <button class="main">新增使用者</button></form>
+{% endblock %}

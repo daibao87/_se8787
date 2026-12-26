@@ -1,0 +1,68 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro term(row) %}{{ row.year }}-{{ row.term }}{% endmacro %}
+
+{% macro timetable(grid, weekday=None, small=False) %}
+<div class="grid-wrap">
+<table class="timetable{% if small %} small{% endif %}">
+  <thead>
+    <tr>
+      <th scope="col">節</th>
+      {% for day in grid.days %}<th scope="col"{% if day == weekday %} class="today"{% endif %}>{{ WEEKDAYS[day] }}</th>{% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in grid.rows %}
+    <tr{% if row.period == 5 %} class="after-noon"{% endif %}>
+      <th scope="row"><b>{{ row.code }}</b>{% if not small %}<span>{{ row.clock[0] }}</span>{% endif %}</th>
+      {% for cell in row.cells %}
+      {% if cell.section %}
+      <td rowspan="{{ cell.span }}" class="class tint-{{ cell.color }}">
+        <a href="{{ url_for('main.course', section_id=cell.section.id) }}">{{ cell.section.name }}</a>
+        {% if not small %}<span>{{ cell.section.room }}</span>{% endif %}
+      </td>
+      {% else %}
+      <td{% if cell.day == weekday %} class="today"{% endif %}></td>
+      {% endif %}
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{% macro today_list(today, clock) %}
+{% if today %}
+<ol class="today-list">
+  {% for start, end, section in today %}
+  <li{% if end < clock %} class="past"{% elif start <= clock %} class="now"{% endif %}>
+    <time>{{ start }}<br>{{ end }}</time>
+    <div>
+      <a href="{{ url_for('main.course', section_id=section.id) }}">{{ section.name }}</a>
+      <span>{{ section.room }}{% if start <= clock <= end %}，上課中{% endif %}</span>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="empty">今天沒有課。</p>
+{% endif %}
+{% endmacro %}
+
+{% macro news(items) %}
+<ul class="news">
+  {% for item in items %}
+  <li>
+    <span class="tag">{{ item.category }}</span>
+    <a href="{{ url_for('main.announcement', item_id=item.id) }}">{{ item.title }}</a>
+    {% if item.pinned %}<span class="pin">置頂</span>{% endif %}
+    <time>{{ item.published_at[:10] }}</time>
+  </li>
+  {% else %}
+  <li class="empty">目前沒有公告。</li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro leave_status(status) %}<span class="status {{ {'待審核': 'wait', '已核准': 'good', '未核准': 'bad'}.get(status, 'mute') }}">{{ status }}</span>{% endmacro %}

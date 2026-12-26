@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}開課管理{% endblock %}
+{% block content %}
+<div class="head"><h1>{{ m.term(semester) }} 學期開課</h1>
+  <form class="inline" method="get"><label>學期 <select name="semester" data-autosubmit>{% for s in semesters %}<option value="{{ s.id }}"{% if s.id == semester.id %} selected{% endif %}>{{ m.term(s) }}</option>{% endfor %}</select></label><button>查看</button></form></div>
+<p class="actions"><a class="button main" href="{{ url_for('admin.section_form') }}">新增開課</a><a class="button" href="{{ url_for('admin.course_new') }}">新增課程</a><a class="button" href="{{ url_for('admin.import_courses') }}">匯入 CSV</a></p>
+<table class="list"><thead><tr><th>課程</th><th>教師</th><th>時間與教室</th><th class="num">人數</th><th>管理</th></tr></thead><tbody>
+{% for s in sections %}<tr{% if s.cancelled %} class="off"{% endif %}>
+  <td data-label="課程"><a href="{{ url_for('main.course', section_id=s.id) }}">{{ s.name }}</a><small>{{ s.code }}{% if s.cancelled %} 已停開{% endif %}</small></td><td data-label="教師">{{ s.teacher }}</td>
+  <td data-label="時間">{{ s.times|times }}<small>{{ s.room }}</small></td><td data-label="人數" class="num">{{ s.enrolled }}/{{ s.capacity }}</td>
+  <td class="act">{% if s.grades_submitted_at %}<form method="post" action="{{ url_for('admin.section_action', section_id=s.id, action='reopen-grades') }}" data-confirm="退回後學生會暫時看不到成績，直到老師重新送出。確定要退回嗎？">{{ m.csrf() }}<button>退回成績</button></form>
+  {% elif not s.cancelled %}<a class="button" href="{{ url_for('admin.section_form', section_id=s.id) }}">編輯</a>
+  <form method="post" action="{{ url_for('admin.section_action', section_id=s.id, action='cancel') }}" data-confirm="確定要停開「{{ s.name }}」嗎？{{ s.enrolled }} 位學生的課表會移除這門課，而且無法復原。">{{ m.csrf() }}<button class="danger">停開</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="empty">這個學期還沒有開課。</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

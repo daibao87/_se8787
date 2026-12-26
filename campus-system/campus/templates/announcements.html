@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}公告{% endblock %}
+{% block content %}
+<div class="head"><h1>公告</h1>{% if g.user.role == 'admin' %}<a class="button main" href="{{ url_for('admin.announcement_form') }}">發布公告</a>{% endif %}</div>
+{{ m.news(items) }}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}使用者{% endblock %}
+{% block content %}
+{% set roles = {'student': '學生', 'teacher': '教師', 'admin': '管理員'} %}
+<div class="head"><h1>使用者</h1><a class="button main" href="{{ url_for('admin.user_new') }}">新增使用者</a></div>
+<form class="filters" method="get"><label>姓名或帳號<input name="q" type="search" value="{{ request.args.get('q', '') }}"></label>
+  <label>身分<select name="role"><option value="">全部</option>{% for k, n in roles.items() %}<option value="{{ k }}"{% if request.args.get('role') == k %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label><button>查詢</button></form>
+<table class="list"><thead><tr><th>帳號</th><th>姓名</th><th>身分</th><th>單位</th><th>管理</th></tr></thead><tbody>
+{% for u in users %}<tr{% if not u.active %} class="off"{% endif %}>
+  <td data-label="帳號">{{ u.account }}</td><td data-label="姓名">{{ u.name }}{% if not u.active %}<small>已停用</small>{% endif %}</td><td data-label="身分">{{ roles[u.role] }}</td><td data-label="單位">{{ u.department or '' }}</td>
+  <td class="act">{% if u.id != g.user.id %}<form method="post" action="{{ url_for('admin.user_reset', user_id=u.id) }}" data-confirm="確定要重設 {{ u.account }} 的密碼嗎？舊密碼會立刻失效。">{{ m.csrf() }}<button>重設密碼</button></form>
+  <form method="post" action="{{ url_for('admin.user_toggle', user_id=u.id) }}"{% if u.active %} data-confirm="確定要停用 {{ u.account }} 嗎？對方會立刻被登出。"{% endif %}>{{ m.csrf() }}<button{% if u.active %} class="danger"{% endif %}>{{ '停用' if u.active else '啟用' }}</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="empty">找不到符合的使用者。</td></tr>{% endfor %}</tbody></table>
+{% if more %}<p class="quiet">只顯示前 200 筆，請用搜尋縮小範圍。</p>{% endif %}
+{% endblock %}

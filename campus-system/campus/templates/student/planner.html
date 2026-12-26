@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}排課助手{% endblock %}
+{% block content %}
+<h1>排課助手</h1>
+<p>勾選 {{ m.term(semester) }} 學期想修的課，系統會找出不衝堂、不超過 {{ semester.max_credits }} 學分的組合。已選的課會保留不動。</p>
+<form method="get" class="planner">
+  <fieldset>
+    <legend>想修的課（最多 10 門）</legend>
+    <div class="picks">
+      {% for c in choices %}
+      <label class="pick"><input type="checkbox" name="course" value="{{ c.course_id }}"{% if c.course_id in wanted %} checked{% endif %}>
+        <span><b>{{ c.name }}</b>{{ c.category }}，{{ c.credits }} 學分<br>{% for s in c.sections %}{{ s.times|times }}{% if not loop.last %} 或 {% endif %}{% endfor %}</span></label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <div class="filters">
+    <label class="check"><input type="checkbox" name="avoid_early" value="1"{% if request.args.get('avoid_early') %} checked{% endif %}>不要第 1 節的課</label>
+    <label>想空下來的一天<select name="free_day"><option value="">不限</option>
+      {% for n in range(1, 6) %}<option value="{{ n }}"{% if request.args.get('free_day') == n|string %} selected{% endif %}>星期{{ WEEKDAYS[n] }}</option>{% endfor %}</select></label>
+    <button class="main">找出組合</button>
+  </div>
+</form>
+{% if result %}
+<section class="results" id="results">
+  {% if result.rejected %}
+  <div class="flash error"><p>這些課排不進去：</p><ul>{% for r in result.rejected %}<li>{{ r.name }}：{{ r.reason }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  {% if result.plans %}
+  <h2>找到 {{ result.total }} 種組合{% if result.total > result.plans|length %}，列出最適合的 {{ result.plans|length }} 種{% endif %}</h2>
+  <p class="quiet">依學分多、到校天數少、空堂少排序。</p>
+  <div class="plans">
+    {% for p in result.plans %}
+    <article class="plan">
+      <h3>共 {{ p.credits }} 學分，到校 {{ p.days }} 天{% if p.gaps %}，空堂 {{ p.gaps }} 節{% endif %}</h3>
+      {{ m.timetable(p.grid, small=True) }}
+      <p>新增：{% for s in p.sections %}{{ s.name }}（{{ s.times|times }}）{% if not loop.last %}、{% endif %}{% endfor %}</p>
+      {% if p.left_out %}<p class="why">放不下：{{ p.left_out|join('、') }}</p>{% endif %}
+      <form method="post" action="{{ url_for('student.apply_plan') }}">{{ m.csrf() }}
+        {% for s in p.sections %}<input type="hidden" name="section" value="{{ s.id }}">{% endfor %}
+        <button class="main">加選這 {{ p.sections|length }} 門課</button></form>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">沒有可行的組合。試試放寬條件，或先退選衝堂的課。</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

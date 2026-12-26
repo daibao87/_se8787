@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 190">
+  <defs><pattern id="t" width="24" height="70" patternUnits="userSpaceOnUse" y="118"><rect width="24" height="70" fill="#8d3226"/><rect x="0" width="13" height="70" fill="#b5493a"/></pattern></defs>
+  <path d="M96 118 H864 L910 176 H50 Z" fill="url(#t)"/>
+  <path d="M50 176 H910 V184 H50 Z" fill="#6f251b"/>
+  <path d="M4 14 C70 78 150 112 300 116 H660 C810 112 890 78 956 14 C905 92 830 134 664 136 H296 C130 134 55 92 4 14 Z" fill="#a63d2f"/>
+  <path d="M22 6 C86 66 160 98 300 103 H660 C800 98 874 66 938 6 C882 76 806 108 662 113 H298 C154 108 78 76 22 6 Z" fill="#e9eceb"/>
+</svg>

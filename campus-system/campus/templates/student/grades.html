@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}成績{% endblock %}
+{% block content %}
+<div class="head"><h1>歷年成績</h1><button type="button" data-print>列印</button></div>
+<p class="print-only">{{ g.user.account }} {{ g.user.name }}，{{ department.name }}。本頁為示範系統產生，不具證明效力。</p>
+<dl class="facts">
+  <div><dt>累計平均</dt><dd>{{ report.average if report.average is not none else '尚無' }}</dd></div>
+  <div><dt>GPA（4.0 制）</dt><dd>{{ report.gpa if report.gpa is not none else '尚無' }}</dd></div>
+  <div><dt>修習學分</dt><dd>{{ report.taken }}</dd></div>
+  <div><dt>取得學分</dt><dd>{{ report.earned }}</dd></div>
+</dl>
+{% for t in report.terms %}
+<section class="term">
+  <h2>{{ m.term(t) }} 學期</h2>
+  <table class="list grades">
+    <thead><tr><th>課程</th><th>類別</th><th class="num">學分</th><th class="num">成績</th></tr></thead>
+    <tbody>{% for r in t.rows %}<tr>
+      <td data-label="課程">{{ r.name }}<small>{{ r.code }}</small></td><td data-label="類別">{{ r.category }}</td><td data-label="學分" class="num">{{ r.credits }}</td>
+      <td data-label="成績" class="num">{% if r.score is none %}<span class="quiet">未公布</span>{% elif r.score < 60 %}<b class="fail">{{ r.score }}（不及格）</b>{% else %}{{ r.score }}{% endif %}</td></tr>{% endfor %}</tbody>
+    <tfoot><tr><td colspan="4">{% if t.average is not none %}學期平均 {{ t.average }}，GPA {{ t.gpa }}，取得 {{ t.earned }} / {{ t.taken }} 學分{% else %}成績尚未公布，共修習 {{ t.taken }} 學分{% endif %}</td></tr></tfoot>
+  </table>
+</section>
+{% else %}<p class="empty">還沒有修課紀錄。</p>{% endfor %}
+<p class="quiet">GPA 換算：80 分以上為 4，70 分以上為 3，60 分以上為 2，50 分以上為 1，其餘為 0，以學分加權平均。</p>
+{% endblock %}
