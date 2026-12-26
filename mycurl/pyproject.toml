@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mycurl"
+version = "1.0.0"
+description = "從 socket 開始實作的類 curl 命令列工具"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+mycurl = "mycurl.cli:main"
+
+[tool.setuptools]
+packages = ["mycurl"]
