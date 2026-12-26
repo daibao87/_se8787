@@ -1,0 +1,30 @@
+name: fractal-harbor test
+
+on:
+  push:
+    paths:
+      - "fractal-harbor/**"
+      - ".github/workflows/fractal-harbor-test.yml"
+  pull_request:
+    paths:
+      - "fractal-harbor/**"
+      - ".github/workflows/fractal-harbor-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: fractal-harbor
+    steps:
+      - uses: actions/checkout@v6
+      - run: sh smoke-test.sh
+      - run: docker compose ps
+      - run: docker images
+      - if: failure()
+        run: docker compose logs
