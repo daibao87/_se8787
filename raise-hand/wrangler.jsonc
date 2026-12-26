@@ -1,0 +1,23 @@
+// 設定說明：https://developers.cloudflare.com/workers/wrangler/configuration/
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "raise-hand",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+
+  // public/ 裡的檔案直接由 Cloudflare 的全球節點送出；只有 /api/ 會執行程式
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "single-page-application"
+  },
+
+  // 每個房間是一個獨立的 Durable Object，自帶 SQLite 資料庫。
+  // 免費方案只能用 new_sqlite_classes，寫成 new_classes 會部署失敗
+  "durable_objects": {
+    "bindings": [{ "name": "ROOM", "class_name": "Room" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+
+  "observability": { "enabled": true }
+}
