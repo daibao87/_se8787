@@ -1,0 +1,17 @@
+{
+  "name": "banzhuo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "cargo run --release",
+    "test": "npm run test:unit && npm run test:api && npm run test:e2e",
+    "test:unit": "cargo test",
+    "test:api": "cargo build && node --test tests/api/tables.test.js",
+    "test:e2e": "cargo build && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  },
+  "engines": { "node": ">=20" }
+}
